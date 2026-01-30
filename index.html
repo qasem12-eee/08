@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بقالة السفير | الجودة في كل طلب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+   
+    <style>
+        :root {
+            --primary-color: #1a531b;
+            --secondary-color: #2e7d32;
+            --accent-color: #ffc107;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-light: #f9fbf9;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); scroll-behavior: smooth; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; padding: 10px 0; }
+        .nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
+        .logo-icon { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+
+        .hero-card { position: relative; height: 500px; border-radius: 30px; overflow: hidden; display: flex; align-items: center; background: #2d3436; margin-top: 20px; }
+        .hero-img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+        .hero-overlay { position: relative; z-index: 2; padding: 0 60px; max-width: 700px; color: white; }
+
+        .section-header { text-align: center; margin: 60px 0 40px; }
+        .section-header h2 { font-size: 32px; color: var(--primary-color); position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-header h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--accent-color); border-radius: 2px; }
+
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+        .ramadan-offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0 40px; }
+        
+        .card { background: var(--white); border-radius: 20px; padding: 15px; transition: var(--transition); border: 1px solid rgba(0,0,0,0.05); text-align: center; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .card-img-wrapper { height: 180px; border-radius: 15px; overflow: hidden; margin-bottom: 15px; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .order-section { background: #fff; border-radius: 30px; padding: 50px; margin: 60px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; box-shadow: 0 10px 50px rgba(0,0,0,0.03); }
+        .form-control { width: 100%; padding: 15px 20px; border: 2px solid #eee; border-radius: 12px; margin-bottom: 20px; font-size: 16px; }
+        .btn-whatsapp { background: #25d366; color: white; width: 100%; padding: 18px; border: none; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: var(--transition); }
+        
+        /* Admin Panel Styles */
+        .admin-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:10000; justify-content:center; align-items:center; backdrop-filter: blur(8px); padding:20px; }
+        .admin-content { background:white; padding:25px; border-radius:20px; width:100%; max-width:450px; max-height:90vh; overflow-y:auto; }
+        
+        @media (max-width: 992px) { .order-section { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo" ondblclick="toggleAdmin()">
+                    <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="logo-text">
+                        <h1>بقالة السفير</h1>
+                        <span>AL-SAFEER MARKET</span>
+                    </div>
+                </div>
+                <div class="contact-fast">
+                    <a href="tel:0115520836" class="btn-whatsapp" style="padding: 10px 20px; font-size: 14px; background: var(--primary-color);">
+                        <i class="fas fa-phone"></i> 0115520836
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-card">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80" class="hero-img" id="dynamicHeroImage">
+                <div class="hero-overlay">
+                    <h2>مقاضي البيت.. <br>توصلك طازجة وبسرعة!</h2>
+                    <p>نختار المنتجات بعناية فائقة ونوصلها لباب بيتك.</p>
+                    <a href="#orderForm" class="btn-whatsapp" style="width: 200px; background: var(--accent-color); color: #000;">اطلب الآن</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-header" id="ramadan-offers">
+            <h2>عروض رمضان</h2>
+        </section>
+        <div class="ramadan-offers-grid" id="ramadanGrid">
+            <p style="text-align:center; grid-column: 1/-1;">جاري تحميل أحدث العروض...</p>
+        </div>
+
+        <section class="order-section" id="orderForm">
+            <div>
+                <h2>اطلب الآن عبر واتساب</h2>
+                <p>أرسل قائمة مشترياتك وسنتكفل بالباقي.</p>
+            </div>
+            <form id="safeerOrderForm">
+                <textarea id="msgDetails" class="form-control" rows="5" placeholder="قائمة الطلبات..." required></textarea>
+                <input type="text" id="msgAddress" class="form-control" placeholder="العنوان">
+                <button type="submit" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> إرسال الطلب</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="adminPanel" class="admin-modal">
+        <div class="admin-content">
+            <h2 style="text-align:center; color:var(--primary-color);">لوحة إدارة السفير</h2>
+            <br>
+            <label>اختيار الصورة:</label>
+            <input type="file" id="imageFile" accept="image/*" class="form-control">
+            
+            <label>اسم المنتج:</label>
+            <input type="text" id="dbTitle" placeholder="مثال: كرتون طماطم" class="form-control">
+            
+            <label>السعر:</label>
+            <input type="text" id="dbPrice" placeholder="مثال: 10 ريال" class="form-control">
+
+            <div id="uploadStatus"></div>
+            <button id="uploadBtn" onclick="handleAdminUpload()" class="btn-whatsapp">نشر الآن</button>
+            <button onclick="toggleAdmin()" style="width:100%; margin-top:10px; border:none; padding:10px; border-radius:10px;">إغلاق</button>
+            
+            <hr style="margin:20px 0;">
+            <h3>حذف العروض</h3>
+            <div id="deleteManager" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:10px;"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+    <script>
+        // 1. إعدادات Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSy...", // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCesw2gw9qJOTcmGq8TF04MSk7U-w8Q5Nw",
+  authDomain: "al-safeer-market-795e6.firebaseapp.com",
+  projectId: "al-safeer-market-795e6",
+  storageBucket: "al-safeer-market-795e6.firebasestorage.app",
+  messagingSenderId: "790076937762",
+  appId: "1:790076937762:web:cfdd8f8b0d176553ef9c7b",
+  measurementId: "G-2PF231HGF7"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+            authDomain: "your-app.firebaseapp.com",
+            projectId: "your-app",
+            storageBucket: "your-app.appspot.com",
+            messagingSenderId: "...",
+            appId: "..."
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        // 2. وظيفة فتح لوحة التحكم
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = (panel.style.display === 'none' || panel.style.display === '') ? 'flex' : 'none';
+            if(panel.style.display === 'flex') loadItemsForDelete();
+        }
+
+        // 3. رفع العروض من الجوال
+        async function handleAdminUpload() {
+            const file = document.getElementById('imageFile').files[0];
+            const title = document.getElementById('dbTitle').value;
+            const price = document.getElementById('dbPrice').value;
+            const btn = document.getElementById('uploadBtn');
+            const status = document.getElementById('uploadStatus');
+
+            if (!file || !title) return alert("أكمل البيانات");
+
+            btn.disabled = true;
+            status.innerHTML = "جاري الرفع...";
+
+            try {
+                const ref = storage.ref(`market/${Date.now()}_${file.name}`);
+                await ref.put(file);
+                const url = await ref.getDownloadURL();
+
+                await db.collection("ramadan_offers").add({
+                    imageUrl: url,
+                    title: title,
+                    price: price,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    storagePath: ref.fullPath
+                });
+
+                alert("تم بنجاح!");
+                location.reload();
+            } catch (e) { alert(e.message); }
+        }
+
+        // 4. عرض العروض تلقائياً للزوار
+        function loadOffers() {
+            db.collection("ramadan_offers").orderBy("createdAt", "desc").onSnapshot(snap => {
+                const grid = document.getElementById('ramadanGrid');
+                grid.innerHTML = "";
+                snap.forEach(doc => {
+                    const data = doc.data();
+                    grid.innerHTML += `
+                        <div class="card">
+                            <div class="card-img-wrapper"><img src="${data.imageUrl}"></div>
+                            <h4>${data.title}</h4>
+                            <div style="color:var(--secondary-color); font-weight:700;">${data.price}</div>
+                        </div>`;
+                });
+            });
+        }
+
+        // 5. إدارة الحذف
+        async function loadItemsForDelete() {
+            const manager = document.getElementById('deleteManager');
+            const snap = await db.collection("ramadan_offers").get();
+            manager.innerHTML = "";
+            snap.forEach(doc => {
+                const data = doc.data();
+                manager.innerHTML += `
+                    <div style="position:relative;">
+                        <img src="${data.imageUrl}" style="width:100%; height:60px; object-fit:cover; border-radius:5px;">
+                        <button onclick="deleteOffer('${doc.id}', '${data.storagePath}')" style="position:absolute; top:0; right:0; background:red; color:white; border:none; cursor:pointer;">X</button>
+                    </div>`;
+            });
+        }
+
+        async function deleteOffer(id, path) {
+            if(!confirm("حذف؟")) return;
+            await db.collection("ramadan_offers").doc(id).delete();
+            if(path) await storage.ref(path).delete();
+            loadItemsForDelete();
+        }
+
+        // تشغيل النظام
+        loadOffers();
+
+        // فورم الواتساب
+        document.getElementById('safeerOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const text = encodeURIComponent(`*طلب جديد*\n${document.getElementById('msgDetails').value}\nالعنوان: ${document.getElementById('msgAddress').value}`);
+            window.open(`https://wa.me/96655482?text=${text}`, '_blank');
+        });
+    </script>
+    
+</body>
+</html>
